@@ -1,0 +1,171 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// 1. Sayfa İçerikleri
+model Page {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  h1              String
+  metaTitle       String
+  metaDescription String
+  content         String
+  isPublished     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// 2. Etiketler (SEO için yeni)
+model Tag {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  slug      String     @unique
+  posts     BlogPost[] @relation("PostTags")
+  services  Service[]  @relation("ServiceTags")
+  createdAt DateTime   @default(now())
+}
+
+// 3. Blog Yazıları
+model BlogPost {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  title           String
+  h1              String
+  metaTitle       String
+  metaDescription String
+  excerpt         String
+  content         String
+  keyword         String    // Ana anahtar kelime
+  tags            Tag[]     @relation("PostTags") // Çoklu etiketler
+  coverImage      String?
+  isPublished     Boolean   @default(false)
+  publishedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+// 4. Hizmetler
+model Service {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  h1              String
+  metaTitle       String
+  metaDescription String
+  description     String
+  content         String
+  icon            String?
+  coverImage      String?
+  tags            Tag[]    @relation("ServiceTags") // Çoklu etiketler
+  order           Int      @default(0)
+  isPublished     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// 5. Sıkça Sorulan Sorular
+model FAQ {
+  id          String   @id @default(cuid())
+  question    String
+  answer      String
+  order       Int      @default(0)
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 6. Site Ayarları
+model SiteSettings {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}
+
+// 7. İletişim Mesajları
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// 8. Projelerimiz
+model Project {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  h1              String
+  metaTitle       String
+  metaDescription String
+  description     String
+  content         String
+  location        String   // Konum (İstanbul, Ankara vs.)
+  year            String   // Yıl
+  method          String   // Güçlendirme yöntemi
+  coverImage      String?
+  images          String?  // JSON olarak birden fazla görsel URL
+  isPublished     Boolean  @default(false)
+  order           Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// 9. Authentication - NextAuth.js için gerekli modeller
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  password      String    // Hashed password
+  image         String?
+  role          String    @default("admin") // admin, user vs.
+  accounts      Account[]
+  sessions      Session[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}

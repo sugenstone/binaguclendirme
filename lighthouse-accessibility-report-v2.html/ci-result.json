@@ -1,0 +1,170 @@
+[
+  {
+    "path": "/",
+    "score": 0.89,
+    "performance": 0.72,
+    "accessibility": 0.88,
+    "best-practices": 0.96,
+    "seo": 1
+  },
+  {
+    "path": "/blog",
+    "score": 0.96,
+    "performance": 0.94,
+    "accessibility": 0.92,
+    "best-practices": 0.96,
+    "seo": 1
+  },
+  {
+    "path": "/blog/3-katli-bina-guclendirme-maliyeti",
+    "score": 0.9,
+    "performance": 0.69,
+    "accessibility": 0.9,
+    "best-practices": 1,
+    "seo": 1
+  },
+  {
+    "path": "/blog/bina-guclendirme-devlet-destegi",
+    "score": 0.93,
+    "performance": 0.81,
+    "accessibility": 0.92,
+    "best-practices": 1,
+    "seo": 1
+  },
+  {
+    "path": "/blog/bina-guclendirme-karbon-fiber",
+    "score": 0.96,
+    "performance": 0.91,
+    "accessibility": 0.92,
+    "best-practices": 1,
+    "seo": 1
+  },
+  {
+    "path": "/blog/bina-guclendirme-maliyet",
+    "score": 0.92,
+    "performance": 0.75,
+    "accessibility": 0.92,
+    "best-practices": 1,
+    "seo": 1
+  },
+  {
+    "path": "/blog/bina-guclendirme-nasil-yapilir",
+    "score": 0.93,
+    "performance": 0.85,
+    "accessibility": 0.9,
+    "best-practices": 0.96,
+    "seo": 1
+  },
+  {
+    "path": "/blog/bina-guclendirme-nedir",
+    "score": 0.97,
+    "performance": 0.98,
+    "accessibility": 0.92,
+    "best-practices": 0.96,
+    "seo": 1
+  },
+  {
+    "path": "/blog/disaridan-bina-guclendirme",
+    "score": 0.93,
+    "performance": 0.84,
+    "accessibility": 0.9,
+    "best-practices": 0.96,
+    "seo": 1
+  },
+  {
+    "path": "/hakkimizda",
+    "score": 0.97,
+    "performance": 0.95,
+    "accessibility": 0.92,
+    "best-practices": 1,
+    "seo": 1
+  },
+  {
+    "path": "/hizmetler",
+    "score": 0.94,
+    "performance": 0.88,
+    "accessibility": 0.89,
+    "best-practices": 1,
+    "seo": 1
+  },
+  {
+    "path": "/hizmetler/betonarme-mantolama",
+    "score": 0.95,
+    "performance": 0.87,
+    "accessibility": 0.92,
+    "best-practices": 1,
+    "seo": 1
+  },
+  {
+    "path": "/hizmetler/celik-mantolama",
+    "score": 0.9,
+    "performance": 0.69,
+    "accessibility": 0.92,
+    "best-practices": 1,
+    "seo": 1
+  },
+  {
+    "path": "/hizmetler/disaridan-guclendirme",
+    "score": 0.94,
+    "performance": 0.83,
+    "accessibility": 0.92,
+    "best-practices": 1,
+    "seo": 1
+  },
+  {
+    "path": "/hizmetler/karbon-fiber-guclendirme",
+    "score": 0.96,
+    "performance": 0.91,
+    "accessibility": 0.92,
+    "best-practices": 1,
+    "seo": 1
+  },
+  {
+    "path": "/iletisim",
+    "score": 0.95,
+    "performance": 0.86,
+    "accessibility": 0.92,
+    "best-practices": 1,
+    "seo": 1
+  },
+  {
+    "path": "/projelerimiz",
+    "score": 0.9,
+    "performance": 0.71,
+    "accessibility": 0.92,
+    "best-practices": 0.96,
+    "seo": 1
+  },
+  {
+    "path": "/projelerimiz/ankara-is-merkezi-sismik-izolator",
+    "score": 0.92,
+    "performance": 0.79,
+    "accessibility": 0.92,
+    "best-practices": 0.96,
+    "seo": 1
+  },
+  {
+    "path": "/projelerimiz/izmir-konut-disaridan-guclendirme",
+    "score": 0.92,
+    "performance": 0.8,
+    "accessibility": 0.92,
+    "best-practices": 0.96,
+    "seo": 1
+  },
+  {
+    "path": "/projelerimiz/kadikoy-okul-celik-mantolama",
+    "score": 0.92,
+    "performance": 0.81,
+    "accessibility": 0.92,
+    "best-practices": 0.96,
+    "seo": 1
+  },
+  {
+    "path": "/projelerimiz/sariyer-apartman-karbon-fiber",
+    "score": 0.94,
+    "performance": 0.87,
+    "accessibility": 0.92,
+    "best-practices": 0.96,
+    "seo": 1
+  }
+]
